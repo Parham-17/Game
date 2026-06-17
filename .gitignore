@@ -1,0 +1,11 @@
+.DS_Store
+.godot/
+*.tmp
+*.log
+
+# Editor / tooling
+.claude/
+
+# Godot export output
+export/
+build/
