@@ -1,0 +1,1749 @@
+{
+  "version": 1,
+  "starting_chapter": "prologue_01",
+  "chapters": [
+    {
+      "id": "prologue_01",
+      "number": "P1",
+      "map_label": "P1",
+      "act": "Prologue",
+      "title": "The Lantern Wakes",
+      "duration": "6 minutes",
+      "primary_path": "neutral",
+      "map_position": {
+        "x": 0.46,
+        "y": 0.62
+      },
+      "location": "Noor's apartment, East Gutter District",
+      "short_description": "Noor finds her father's lantern-map on the night the district loses power.",
+      "mission_objective": "Wake the living map before the black rain reaches the room.",
+      "mechanic": "Memory sequence puzzle: align three objects from Noor and Eli's childhood.",
+      "background": "res://assets/art/prologue_01_background.png",
+      "lantern_glow": {
+        "x": 0.62,
+        "y": 0.39,
+        "radius": 140
+      },
+      "visual_prompt": "Vertical cinematic 2D mobile game background, ruined apartment room during black rain, cracked window, distant gothic city lights, old brass lantern glowing on a table, living paper map unfolding with faint blue veins of light, emotional lonely atmosphere, detailed props, wet walls, soft amber light, painterly realism, no characters, no text, no UI",
+      "interaction": {
+        "type": "light_trace",
+        "title": "Wake the Lantern",
+        "prompt": "It has one breath of fire left. Spend it in a single stroke — the way Father taught you to read any road.",
+        "success": "The lantern exhales. The paper map opens like a wound, drawing the first road in blue fire.",
+        "fail": "The flame thins in your hand. The road you drew doubles back on itself and forgets where it was going.",
+        "nodes": [
+          {
+            "id": "tin_star",
+            "label": "Tin Star",
+            "hint": "His badge. 'Always know where you start.'",
+            "frac": [
+              0.24,
+              0.34
+            ]
+          },
+          {
+            "id": "blue_thread",
+            "label": "Blue Thread",
+            "hint": "The thread you tied to Eli's wrist so the dark couldn't take him quietly.",
+            "frac": [
+              0.3,
+              0.55
+            ]
+          },
+          {
+            "id": "glass_bird",
+            "label": "Glass Bird",
+            "hint": "The toy he broke the night he stopped fearing thunder. The last thing of his you still have.",
+            "frac": [
+              0.72,
+              0.5
+            ]
+          }
+        ],
+        "solution": [
+          "tin_star",
+          "blue_thread",
+          "glass_bird"
+        ],
+        "on_win": {
+          "flags": {
+            "lantern_awake": true
+          }
+        },
+        "on_grind": {
+          "flags": {
+            "lantern_awake": true,
+            "lantern_woke_clumsily": true
+          }
+        },
+        "gutter": "The breath gutters out. The dark leans in, then lets you try once more.",
+        "straight_warn": "The straight road brightens, eager. Something far below turns its head.",
+        "father_hint": "Start where you stand, child. Then follow the line he wore. The end is the last of him you cannot let go.",
+        "breath": {
+          "drain_rate": 0.085,
+          "dark_drain_mult": 1.6,
+          "sip_on_correct": 0.22,
+          "sip_on_wrong": 0.06,
+          "relight_cost": 0.1,
+          "straight_penalty": 2.0,
+          "straight_band": 0.1,
+          "drink_radius_pad": 24,
+          "linger_seconds": 0.35
+        },
+        "max_gutters": 3,
+        "binds_choice": false,
+        "on_heard": {
+          "flags": {
+            "lantern_awake": true,
+            "straight_road_warned": true
+          }
+        }
+      },
+      "beats": [
+        {
+          "headline": "The power dies before the screaming stops.",
+          "body": "The East Gutter goes dark one window at a time, like the city closing its eyes. Eli's chair is still pulled out from the table; the blue thread she tied to his wrist hangs from it, cut. On the table, Father's lantern is already lit. No one lit it."
+        },
+        {
+          "headline": "Eli's voice comes through the glass.",
+          "body": "A child's whisper leaks from the lantern — Noor, do not follow the straight road. The map unfolds by itself, drawing roads through places that should no longer exist."
+        },
+        {
+          "headline": "The first choice is not heroic. It is personal.",
+          "body": "Noor can spend her last quiet moment protecting her mother from the truth, studying the map's first warning, or taking the emergency knife hidden under the floorboards."
+        }
+      ],
+      "choices": [
+        {
+          "id": "comfort_mother",
+          "label": "Lie to Mother",
+          "description": "Noor protects her mother from the truth and leaves with guilt.",
+          "effects": {
+            "fate": {
+              "mercy": 1
+            },
+            "flags": {
+              "mother_knows_truth": false
+            },
+            "unlock": [
+              "prologue_02"
+            ]
+          }
+        },
+        {
+          "id": "study_map",
+          "label": "Study the Map",
+          "description": "Noor spends precious time reading the living map's first warning.",
+          "effects": {
+            "fate": {
+              "truth": 1
+            },
+            "flags": {
+              "read_first_warning": true
+            },
+            "unlock": [
+              "prologue_02"
+            ]
+          }
+        },
+        {
+          "id": "take_knife",
+          "label": "Take the Knife",
+          "description": "Noor prepares for danger instead of comfort.",
+          "effects": {
+            "fate": {
+              "survival": 1
+            },
+            "flags": {
+              "has_emergency_knife": true
+            },
+            "unlock": [
+              "prologue_02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "prologue_02",
+      "number": "P2",
+      "map_label": "P2",
+      "act": "Prologue",
+      "title": "Eli's Last Message",
+      "duration": "7 minutes",
+      "primary_path": "neutral",
+      "map_position": {
+        "x": 0.37,
+        "y": 0.55
+      },
+      "location": "The stairwell beneath Noor's home",
+      "short_description": "Noor hears Eli inside the static and learns the tower is calling her by name.",
+      "mission_objective": "Decode Eli's broken message before the Static Wardens arrive.",
+      "mechanic": "Audio-symbol puzzle: match pulse patterns to map glyphs.",
+      "background": "res://assets/art/prologue_02_background.png",
+      "lantern_glow": {
+        "x": 0.2,
+        "y": 0.6,
+        "radius": 150
+      },
+      "visual_prompt": "Vertical cinematic 2D game background, narrow concrete stairwell in a gothic post-apocalyptic apartment block, black rain leaking through ceiling cracks, amber lantern light, blue static symbols glowing on wet walls, lonely dramatic mood, detailed debris and family objects, painterly realism, no text, no UI",
+      "interaction": {
+        "type": "pulse_decode",
+        "title": "Decode Eli's Message",
+        "prompt": "Touch the glyph that holds each pulse. Answer softly — the hunters hear what you name.",
+        "success": "The static folds into words. They arrive a breath before his voice does, as if something already knows what he'll say.",
+        "fail": "You answer wrong, and the railing below stops ringing. Something has started to climb.",
+        "warden_tolerance": 3,
+        "pulses": [
+          {
+            "id": "stay_away",
+            "rhythm": [
+              "s",
+              "s",
+              "l"
+            ],
+            "glyph": "Closed Eye",
+            "meaning": "Stay away"
+          },
+          {
+            "id": "three_roads",
+            "rhythm": [
+              "l",
+              "s",
+              "s"
+            ],
+            "glyph": "Split Road",
+            "meaning": "Three roads"
+          },
+          {
+            "id": "mother_door",
+            "rhythm": [
+              "s",
+              "l",
+              "s"
+            ],
+            "glyph": "Locked Door",
+            "meaning": "Mother is hidden"
+          }
+        ],
+        "on_win": {
+          "flags": {
+            "decoded_eli_message": true
+          }
+        },
+        "on_caught": {
+          "flags": {
+            "eli_signal_weakened": true,
+            "warden_heard_noor": true
+          }
+        }
+      },
+      "beats": [
+        {
+          "headline": "The stairwell repeats Eli's voice with different endings.",
+          "body": "In one version he begs Noor to save him. In another he tells her to stay away. The lantern-map burns three roads into its skin."
+        },
+        {
+          "headline": "The Wardens hear memory.",
+          "body": "Blind figures climb from the lower floors, tapping the railings with wire-wrapped fingers. Noor must choose which route to trust before they find the room where her mother is hiding."
+        }
+      ],
+      "choices": [
+        {
+          "id": "take_refugee_bridge",
+          "label": "Follow the Refugees",
+          "description": "A crowded bridge may be safer, but people will slow Noor down.",
+          "effects": {
+            "fate": {
+              "mercy": 1
+            },
+            "unlock": [
+              "act1_01"
+            ]
+          }
+        },
+        {
+          "id": "take_silent_house",
+          "label": "Enter the Silent House",
+          "description": "A direct route through a dangerous shifting building.",
+          "effects": {
+            "fate": {
+              "survival": 1
+            },
+            "unlock": [
+              "act1_02"
+            ]
+          }
+        },
+        {
+          "id": "take_funeral_market",
+          "label": "Find the Funeral Market",
+          "description": "The market may know why Eli is inside the tower.",
+          "effects": {
+            "fate": {
+              "truth": 1
+            },
+            "unlock": [
+              "act1_05"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act1_01",
+      "number": "1.1",
+      "map_label": "1.1",
+      "act": "Act 1 - The Drowned Streets",
+      "title": "The Bridge of Names",
+      "duration": "8 minutes",
+      "primary_path": "mercy",
+      "map_position": {
+        "x": 0.47,
+        "y": 0.42
+      },
+      "location": "Saint Orra's Bridge",
+      "short_description": "A bridge only holds the weight of people whose names are remembered.",
+      "mission_objective": "Get Noor across while deciding who else deserves a place on the bridge.",
+      "mechanic": "Weight-and-order logic puzzle with a moral constraint.",
+      "background": "res://assets/art/act1_01_bridge_of_names.png",
+      "lantern_glow": {
+        "x": 0.45,
+        "y": 0.58,
+        "radius": 125
+      },
+      "visual_prompt": "Vertical cinematic background, flooded gothic bridge at night, refugees holding lanterns in black rain, broken saint statues, name plaques glowing faint amber on wet stone, distant signal tower in blue static, tragic emotional atmosphere, painterly realism, no text, no UI",
+      "interaction": {
+        "type": "weight_bridge",
+        "title": "The Bridge Keeps Count",
+        "prompt": "Send the remembered across. The stone will not hold everyone.",
+        "success": "The plaques glow beneath the rain. The bridge accepts the order, but the old stones keep count.",
+        "fail": "A name goes dark under your hand. The stone forgets it was ever asked to hold.",
+        "binds_choice": true,
+        "flood_seconds": 50,
+        "tokens": [
+          {
+            "id": "family_three",
+            "label": "Family of Three",
+            "weight": 3,
+            "note": "They remember each other's names."
+          },
+          {
+            "id": "wounded_guard",
+            "label": "Wounded Guard",
+            "weight": 2,
+            "note": "Heavy, but a name still holds him."
+          },
+          {
+            "id": "forgotten_woman",
+            "label": "Forgotten Woman",
+            "weight": 1,
+            "note": "No papers. Only the name she whispers."
+          }
+        ],
+        "on_fail": {
+          "flags": {
+            "bridge_lost_someone": true
+          }
+        }
+      },
+      "beats": [
+        {
+          "headline": "The bridge asks for names, not money.",
+          "body": "Every person who steps forward must speak a name someone still remembers. The forgotten fall through the stones into the flood below."
+        },
+        {
+          "headline": "Noor can save time or save strangers.",
+          "body": "A wounded guard, a family of three, and an old woman with no papers all need the bridge before it collapses."
+        }
+      ],
+      "choices": [
+        {
+          "id": "carry_the_old_woman",
+          "label": "Carry the Forgotten Woman",
+          "description": "Noor saves the woman and earns a future witness.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "flags": {
+              "saved_forgotten_woman": true
+            },
+            "unlock": [
+              "act1_03"
+            ]
+          }
+        },
+        {
+          "id": "question_the_guard",
+          "label": "Question the Guard",
+          "description": "Noor delays crossing to learn who sealed the district.",
+          "effects": {
+            "fate": {
+              "truth": 1
+            },
+            "flags": {
+              "knows_guard_seal": true
+            },
+            "unlock": [
+              "act1_05"
+            ]
+          }
+        },
+        {
+          "id": "cross_first",
+          "label": "Cross First",
+          "description": "Noor survives the collapse but leaves screams behind her.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "flags": {
+              "bridge_abandoned_refugees": true
+            },
+            "unlock": [
+              "act1_04"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act1_02",
+      "number": "1.2",
+      "map_label": "1.2",
+      "act": "Act 1 - The Drowned Streets",
+      "title": "The House Without Doors",
+      "duration": "8 minutes",
+      "primary_path": "survival",
+      "map_position": {
+        "x": 0.3,
+        "y": 0.47
+      },
+      "location": "A condemned apartment block that rearranges itself",
+      "short_description": "Noor must hide from blind hunters inside a building that changes rooms when memories are spoken.",
+      "mission_objective": "Escape the building without letting the Wardens hear Eli's name.",
+      "mechanic": "Hide-and-seek stealth puzzle: distract, freeze, move, and conceal light.",
+      "background": "res://assets/art/act1_02_house_without_doors.png",
+      "visual_prompt": "Vertical cinematic 2D game background, abandoned apartment corridor with no visible doors, wallpaper peeling, black rain dripping upward, blue static footprints, tall shadow of a blind hunter at the far end, amber lantern glow under Noor's hand, gothic horror mood, painterly realism, no text, no UI",
+      "puzzle": {
+        "type": "sequence",
+        "title": "Move Without Memory",
+        "prompt": "Choose the safest order of actions before the Warden reaches the lantern light.",
+        "success": "The corridor forgets Noor for one breath. A wall opens where a door should have been.",
+        "failure": "The house repeats Eli's name too loudly. The Warden turns toward Noor.",
+        "items": [
+          {
+            "id": "hang_coat",
+            "label": "Hang the Wet Coat",
+            "description": "A human shape in the wrong place may pull the Warden's attention."
+          },
+          {
+            "id": "smother_lantern",
+            "label": "Smother the Lantern",
+            "description": "Noor can dim the map, but Eli's voice will fade with it."
+          },
+          {
+            "id": "cross_after_echo",
+            "label": "Cross After the Echo",
+            "description": "Move only when the house repeats a childhood sound."
+          }
+        ],
+        "correct_order": [
+          "hang_coat",
+          "smother_lantern",
+          "cross_after_echo"
+        ]
+      },
+      "beats": [
+        {
+          "headline": "The building has learned to listen.",
+          "body": "Every room Noor enters repeats a sound from her childhood. The Wardens turn toward the memories, not toward her footsteps."
+        },
+        {
+          "headline": "One locked room is crying.",
+          "body": "A child is trapped behind a wall that was not there a moment ago. Saving her means lighting the lantern where the Wardens can see it."
+        }
+      ],
+      "choices": [
+        {
+          "id": "save_child",
+          "label": "Open the Crying Room",
+          "description": "Noor risks being seen to save a trapped child.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "flags": {
+              "saved_bell_child": true
+            },
+            "unlock": [
+              "act1_03"
+            ]
+          }
+        },
+        {
+          "id": "map_the_house",
+          "label": "Map the House",
+          "description": "Noor learns the Wardens follow spoken memories.",
+          "effects": {
+            "fate": {
+              "truth": 1
+            },
+            "flags": {
+              "knows_warden_memory_rule": true
+            },
+            "unlock": [
+              "act1_06"
+            ]
+          }
+        },
+        {
+          "id": "silence_the_lantern",
+          "label": "Smother the Lantern",
+          "description": "Noor escapes unseen, but Eli's voice cuts out.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "flags": {
+              "eli_signal_weakened": true
+            },
+            "unlock": [
+              "act1_04"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act1_03",
+      "number": "1.3",
+      "map_label": "1.3",
+      "act": "Act 1 - The Drowned Streets",
+      "title": "The Girl Under the Bell",
+      "duration": "6 minutes",
+      "primary_path": "mercy",
+      "map_position": {
+        "x": 0.33,
+        "y": 0.51
+      },
+      "location": "A drowned schoolyard beneath a cracked chapel bell",
+      "short_description": "A child remembers Noor from a future that has not happened.",
+      "mission_objective": "Use the bell echoes to place future memories in the correct order.",
+      "mechanic": "Timeline ordering puzzle.",
+      "visual_prompt": "Vertical cinematic background, flooded schoolyard under a huge cracked chapel bell, small child silhouette holding a paper boat, black rain, dim amber lantern, blue memory echoes around puddles, tragic magical realism, detailed gothic ruins, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The child calls Noor by a name she has not earned.",
+          "body": "Protector, she says. Then she starts arranging paper boats into three versions of the same river."
+        },
+        {
+          "headline": "The bell rings backward.",
+          "body": "Each echo shows a possible consequence: a saved district, a burned tower, Eli alone in white light."
+        }
+      ],
+      "choices": [
+        {
+          "id": "promise_to_return",
+          "label": "Promise to Return",
+          "description": "Noor makes a promise the map records as debt.",
+          "effects": {
+            "fate": {
+              "mercy": 1
+            },
+            "flags": {
+              "promised_bell_child": true
+            },
+            "unlock": [
+              "act1_07"
+            ]
+          }
+        },
+        {
+          "id": "ask_about_eli",
+          "label": "Ask About Eli",
+          "description": "Noor extracts a frightening truth from the child's future memory.",
+          "effects": {
+            "fate": {
+              "truth": 1
+            },
+            "flags": {
+              "heard_eli_anchor_hint": true
+            },
+            "unlock": [
+              "act1_06"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act1_04",
+      "number": "1.4",
+      "map_label": "1.4",
+      "act": "Act 1 - The Drowned Streets",
+      "title": "The First Tower",
+      "duration": "8 minutes",
+      "primary_path": "survival",
+      "map_position": {
+        "x": 0.64,
+        "y": 0.47
+      },
+      "location": "The broken signal tower above East Gutter",
+      "short_description": "The first tower can restore power, but only by draining another route.",
+      "mission_objective": "Rotate signal relays to bring one district back online.",
+      "mechanic": "Circuit-routing puzzle with irreversible power flow.",
+      "visual_prompt": "Vertical cinematic 2D mobile game background, ruined gothic signal tower above a flooded district, exposed wires, rotating brass relays, blue electricity, amber lantern light, black rain and fog, distant silhouettes watching from rooftops, dramatic high contrast, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The tower still has a pulse.",
+          "body": "Every relay Noor turns makes one street glow and another disappear into the flood-dark."
+        },
+        {
+          "headline": "Eli asks her not to listen to him.",
+          "body": "His voice breaks into a thousand copies. Some are afraid. Some sound older than Noor."
+        }
+      ],
+      "choices": [
+        {
+          "id": "power_the_hospital",
+          "label": "Power the Hospital",
+          "description": "The wounded survive, but the market route goes dark.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "flags": {
+              "hospital_powered": true
+            },
+            "unlock": [
+              "act1_07"
+            ]
+          }
+        },
+        {
+          "id": "power_the_archive_line",
+          "label": "Power the Archive Line",
+          "description": "Noor opens a truth route and abandons easy shelter.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "flags": {
+              "archive_line_powered": true
+            },
+            "unlock": [
+              "act1_06"
+            ]
+          }
+        },
+        {
+          "id": "power_the_rooftops",
+          "label": "Power the Rooftops",
+          "description": "Noor secures a fast route toward the center.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "flags": {
+              "rooftop_route_powered": true
+            },
+            "unlock": [
+              "act2_01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act1_05",
+      "number": "1.5",
+      "map_label": "1.5",
+      "act": "Act 1 - The Drowned Streets",
+      "title": "The Funeral Market",
+      "duration": "7 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.68,
+        "y": 0.42
+      },
+      "location": "The market beneath the flooded station",
+      "short_description": "People trade memories of the dead for food, maps, and safe passage.",
+      "mission_objective": "Find the merchant who sold Eli's name to the tower.",
+      "mechanic": "Deduction puzzle using contradictory memory testimonies.",
+      "background": "res://assets/art/act1_05_funeral_market.png",
+      "visual_prompt": "Vertical cinematic background, underground funeral market in a flooded train station, candles floating in bowls, masked merchants, hanging memory charms, black rain dripping from iron ceiling, blue static and warm amber light, dense emotional details, painterly realism, no text, no UI",
+      "puzzle": {
+        "type": "match_pairs",
+        "title": "Find the False Mourner",
+        "prompt": "Match each merchant's testimony to the contradiction hidden in the market.",
+        "success": "The false mourner lowers his mask. He remembers Eli's fear too clearly.",
+        "failure": "The wrong merchant weeps with someone else's grief. Noor loses the thread.",
+        "left_title": "Testimony",
+        "right_title": "Contradiction",
+        "pairs": [
+          {
+            "id": "bell_seller",
+            "left": "The bell seller says Eli never spoke.",
+            "right": "His charms hum Eli's melody.",
+            "meaning": "He heard Eli's voice."
+          },
+          {
+            "id": "candle_widow",
+            "left": "The candle widow says the tower took no children.",
+            "right": "Her ledger has child-sized debts.",
+            "meaning": "She tracks the taken children."
+          },
+          {
+            "id": "route_mender",
+            "left": "The route mender says he cannot read maps.",
+            "right": "His sleeves are stained with living ink.",
+            "meaning": "He handled the lantern route."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "headline": "The market sells what grief cannot keep.",
+          "body": "A woman offers Noor a memory of Eli laughing. It is almost perfect, except he is laughing at something Noor never said."
+        },
+        {
+          "headline": "Three merchants claim they never saw him.",
+          "body": "All three are lying. Only one remembers the exact shape of Eli's fear."
+        }
+      ],
+      "choices": [
+        {
+          "id": "buy_eli_memory",
+          "label": "Buy Eli's Memory",
+          "description": "Noor trades a childhood memory to learn how Eli was taken.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "flags": {
+              "bought_eli_memory": true
+            },
+            "unlock": [
+              "act1_06"
+            ]
+          }
+        },
+        {
+          "id": "free_the_debtors",
+          "label": "Free the Debtors",
+          "description": "Noor breaks the market's ledger and gains allies.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "flags": {
+              "market_debtors_freed": true
+            },
+            "unlock": [
+              "act1_07"
+            ]
+          }
+        },
+        {
+          "id": "steal_the_route",
+          "label": "Steal the Route",
+          "description": "Noor steals a central map while the market burns behind her.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "flags": {
+              "stole_market_route": true
+            },
+            "unlock": [
+              "act2_01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act1_06",
+      "number": "1.6",
+      "map_label": "1.6",
+      "act": "Act 1 - The Drowned Streets",
+      "title": "The Man Who Sold Tomorrow",
+      "duration": "7 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.56,
+        "y": 0.38
+      },
+      "location": "A clock stall beneath a dead billboard",
+      "short_description": "A route-seller predicts Noor's next choice with impossible accuracy.",
+      "mission_objective": "Expose which tomorrow is real before buying a false path.",
+      "mechanic": "Logic grid puzzle based on route claims and impossible timings.",
+      "visual_prompt": "Vertical cinematic 2D game background, dark street clock stall under a broken neon billboard, old pocket watches hanging like fruit, rain-soaked papers, mysterious route-seller silhouette, blue static reflections, amber lantern light, tragic noir atmosphere, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The seller knows how Noor dies.",
+          "body": "He lays out three watches. One has stopped at Eli's birthday. One runs backward. One ticks with Noor's heartbeat."
+        },
+        {
+          "headline": "Tomorrow can be bought, but never owned.",
+          "body": "The seller offers a shortcut to the central city. His price is the name of someone Noor loves."
+        }
+      ],
+      "choices": [
+        {
+          "id": "refuse_the_price",
+          "label": "Refuse the Price",
+          "description": "Noor keeps Eli's name safe and accepts a longer road.",
+          "effects": {
+            "fate": {
+              "mercy": 1
+            },
+            "flags": {
+              "protected_eli_name": true
+            },
+            "unlock": [
+              "act1_07"
+            ]
+          }
+        },
+        {
+          "id": "trap_the_seller",
+          "label": "Trap the Seller",
+          "description": "Noor catches the seller in his own prediction.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "flags": {
+              "exposed_route_seller": true
+            },
+            "unlock": [
+              "act2_02"
+            ]
+          }
+        },
+        {
+          "id": "pay_with_fathers_name",
+          "label": "Pay Father's Name",
+          "description": "Noor buys speed by letting the city forget her father.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "flags": {
+              "father_name_sold": true
+            },
+            "unlock": [
+              "act2_01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act1_07",
+      "number": "1.7",
+      "map_label": "1.7",
+      "act": "Act 1 - The Drowned Streets",
+      "title": "The District Gate",
+      "duration": "8 minutes",
+      "primary_path": "neutral",
+      "map_position": {
+        "x": 0.47,
+        "y": 0.33
+      },
+      "location": "The sealed gate to the inner districts",
+      "short_description": "Noor reaches the gate and learns the city remembers every cost she accepted.",
+      "mission_objective": "Open the inner gate by spending one accumulated consequence.",
+      "mechanic": "Branch resolution puzzle: choose which earlier debt becomes permanent.",
+      "visual_prompt": "Vertical cinematic background, massive sealed gothic city gate covered in glowing names and wires, black rain, refugees and guards in shadow, amber lantern held before a blue static lock, emotional high stakes, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The gate does not ask for a key.",
+          "body": "It asks Noor to confirm what kind of person she has been becoming."
+        },
+        {
+          "headline": "The first act ends with a door that remembers.",
+          "body": "The gate opens differently for mercy, truth, and survival. Beyond it, the city is brighter, older, and much crueler."
+        }
+      ],
+      "choices": [
+        {
+          "id": "open_for_refugees",
+          "label": "Open It Wide",
+          "description": "Noor lets others through and enters the inner city late.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "flags": {
+              "gate_opened_for_refugees": true
+            },
+            "unlock": [
+              "act2_03"
+            ]
+          }
+        },
+        {
+          "id": "open_with_truth",
+          "label": "Speak the Hidden Name",
+          "description": "Noor opens the gate by revealing what the tower took.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "flags": {
+              "gate_opened_by_truth": true
+            },
+            "unlock": [
+              "act2_02"
+            ]
+          }
+        },
+        {
+          "id": "open_for_noor",
+          "label": "Open Only for Noor",
+          "description": "Noor slips through and seals the gate behind her.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "flags": {
+              "gate_sealed_behind_noor": true
+            },
+            "unlock": [
+              "act2_01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_01",
+      "number": "2.1",
+      "map_label": "2.1",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The Chapel of Glass",
+      "duration": "8 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.3,
+        "y": 0.28
+      },
+      "location": "A chapel made from broken windows",
+      "short_description": "Noor sees three possible versions of herself reflected in a chapel of glass.",
+      "mission_objective": "Find the real reflection before a false Noor takes the lantern.",
+      "mechanic": "Mirror-path puzzle with fake player routes.",
+      "visual_prompt": "Vertical cinematic 2D game background, ruined gothic chapel made of shattered glass panels, many reflections of a hooded young courier with lantern, black rain outside, blue static halos, amber candlelight, emotional mysterious atmosphere, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "One reflection has already saved Eli.",
+          "body": "Another has already killed him. The third refuses to look Noor in the eye."
+        }
+      ],
+      "choices": [
+        {
+          "id": "break_false_noor",
+          "label": "Break the False Noor",
+          "description": "Noor chooses action over understanding.",
+          "effects": {
+            "fate": {
+              "survival": 1
+            },
+            "unlock": [
+              "act2_04"
+            ]
+          }
+        },
+        {
+          "id": "listen_to_reflection",
+          "label": "Listen to Her",
+          "description": "Noor learns why the tower chose children.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "unlock": [
+              "act2_05"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_02",
+      "number": "2.2",
+      "map_label": "2.2",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The Flood Gate",
+      "duration": "8 minutes",
+      "primary_path": "mercy",
+      "map_position": {
+        "x": 0.47,
+        "y": 0.27
+      },
+      "location": "The old canal engines",
+      "short_description": "Two districts are flooding. Noor can save only one route before the pumps fail.",
+      "mission_objective": "Redirect water pressure through a collapsing canal grid.",
+      "mechanic": "Pipe-routing puzzle with limited valve turns.",
+      "visual_prompt": "Vertical cinematic 2D game background, massive underground flood gate with brass valves, roaring black water, blue electric pump lights, silhouettes trapped behind grates, amber lantern glow, tragic industrial gothic mood, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "Water has no memory. The city does.",
+          "body": "The pumps can save the hospital quarter or the archive steps. Noor hears people praying on both sides."
+        }
+      ],
+      "choices": [
+        {
+          "id": "save_hospital_quarter",
+          "label": "Save the Hospital Quarter",
+          "description": "Noor protects lives and loses records.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "unlock": [
+              "act2_06"
+            ]
+          }
+        },
+        {
+          "id": "save_archive_steps",
+          "label": "Save the Archive Steps",
+          "description": "Noor preserves truth and lets strangers drown.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "unlock": [
+              "act2_05"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_03",
+      "number": "2.3",
+      "map_label": "2.3",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The Children of Static",
+      "duration": "8 minutes",
+      "primary_path": "mercy",
+      "map_position": {
+        "x": 0.64,
+        "y": 0.28
+      },
+      "location": "A nursery wired into the signal grid",
+      "short_description": "Children marked for the tower hide in rooms that hum with static.",
+      "mission_objective": "Rescue as many children as possible without waking the Wardens.",
+      "mechanic": "Stealth rescue route planning.",
+      "visual_prompt": "Vertical cinematic background, abandoned nursery with iron beds connected to signal wires, small glowing handprints, black rain on windows, blue static shadows, amber lantern light, tragic emotional horror, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The smallest child knows Eli's song.",
+          "body": "She sings it without words. Every Warden in the building turns its head."
+        }
+      ],
+      "choices": [
+        {
+          "id": "rescue_all_children",
+          "label": "Risk Everyone",
+          "description": "Noor attempts the hardest rescue.",
+          "effects": {
+            "fate": {
+              "mercy": 3
+            },
+            "unlock": [
+              "act2_06"
+            ]
+          }
+        },
+        {
+          "id": "rescue_the_marked_child",
+          "label": "Save the Marked Child",
+          "description": "Noor rescues the child who knows Eli's song.",
+          "effects": {
+            "fate": {
+              "truth": 1,
+              "survival": 1
+            },
+            "unlock": [
+              "act2_05"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_04",
+      "number": "2.4",
+      "map_label": "2.4",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The Clockmaker's Daughter",
+      "duration": "7 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.34,
+        "y": 0.22
+      },
+      "location": "A watchmaker's attic above the storm line",
+      "short_description": "Mara can rewind a room by seven seconds, but loses a memory each time.",
+      "mission_objective": "Use short rewinds to solve a failing machine without erasing Mara's last memory of her mother.",
+      "mechanic": "Small-loop time puzzle.",
+      "visual_prompt": "Vertical cinematic background, cramped watchmaker attic filled with brass clocks and rain-streaked skylights, young woman repairing a glowing time machine, amber and blue light, emotional tragic atmosphere, dense details, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "Mara remembers the future by forgetting the past.",
+          "body": "She smiles like someone who has practiced grief until it became manners."
+        }
+      ],
+      "choices": [
+        {
+          "id": "protect_mara_memory",
+          "label": "Protect Mara's Memory",
+          "description": "Noor accepts a flawed solution so Mara can keep one memory.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "unlock": [
+              "act2_07"
+            ]
+          }
+        },
+        {
+          "id": "spend_mara_memory",
+          "label": "Spend the Memory",
+          "description": "Noor lets Mara forget to get a cleaner path.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "unlock": [
+              "act2_08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_05",
+      "number": "2.5",
+      "map_label": "2.5",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The Black Archive",
+      "duration": "8 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.47,
+        "y": 0.22
+      },
+      "location": "The forbidden municipal archive",
+      "short_description": "Noor discovers Eli was selected as a living anchor for the Heartline.",
+      "mission_objective": "Assemble the redacted records before the archive burns them.",
+      "mechanic": "Document reconstruction and deduction puzzle.",
+      "visual_prompt": "Vertical cinematic background, vast dark archive hall with floating burned documents, gothic shelves, blue static seals, amber lantern on a table, redacted files about children and signal towers, dramatic mystery, painterly realism, no readable text, no UI",
+      "beats": [
+        {
+          "headline": "The file does not say kidnapped. It says installed.",
+          "body": "Eli's name is listed beside voltage, compatibility, and expected grief resistance."
+        }
+      ],
+      "choices": [
+        {
+          "id": "copy_the_files",
+          "label": "Copy the Files",
+          "description": "Noor prepares to expose the city.",
+          "effects": {
+            "fate": {
+              "truth": 3
+            },
+            "unlock": [
+              "act2_07"
+            ]
+          }
+        },
+        {
+          "id": "burn_the_list",
+          "label": "Burn the Child List",
+          "description": "Noor protects future children from being found.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "unlock": [
+              "act2_06"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_06",
+      "number": "2.6",
+      "map_label": "2.6",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The Saint of Wires",
+      "duration": "8 minutes",
+      "primary_path": "survival",
+      "map_position": {
+        "x": 0.62,
+        "y": 0.22
+      },
+      "location": "The shrine of the Signal Saint",
+      "short_description": "A cult believes Eli must remain trapped to keep the city alive.",
+      "mission_objective": "Escape a ritual chamber while deciding whether the cult is wrong or merely honest.",
+      "mechanic": "Stealth and light-angle puzzle.",
+      "visual_prompt": "Vertical cinematic background, dark shrine built from wires and candles, cult figures in wet black robes, child-shaped signal icon, blue electricity halo, amber lantern on stone floor, tragic religious horror atmosphere, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "They pray for Eli by another name.",
+          "body": "The cult calls him the Little Saint. They do not sound cruel. That makes it worse."
+        }
+      ],
+      "choices": [
+        {
+          "id": "spare_the_cult",
+          "label": "Spare Them",
+          "description": "Noor refuses to become executioner.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "unlock": [
+              "act2_08"
+            ]
+          }
+        },
+        {
+          "id": "take_their_key",
+          "label": "Take Their Key",
+          "description": "Noor breaks the shrine and steals its tower key.",
+          "effects": {
+            "fate": {
+              "survival": 3
+            },
+            "unlock": [
+              "act2_08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_07",
+      "number": "2.7",
+      "map_label": "2.7",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The District That Forgot Its Dead",
+      "duration": "7 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.38,
+        "y": 0.17
+      },
+      "location": "A cemetery where names vanish from stone",
+      "short_description": "Noor must restore enough names to learn who built the Heartline.",
+      "mission_objective": "Match graves, portraits, and missing names before the rain erases them.",
+      "mechanic": "Association puzzle under time pressure.",
+      "visual_prompt": "Vertical cinematic background, flooded gothic cemetery at night, gravestones with blank plaques, floating portraits, black rain washing away names, amber lantern glow, blue static roots under soil, sorrowful atmosphere, painterly realism, no readable text, no UI",
+      "beats": [
+        {
+          "headline": "The dead are not gone. They are unassigned.",
+          "body": "Noor restores a name and hears one second of the person's last prayer."
+        }
+      ],
+      "choices": [
+        {
+          "id": "restore_many_names",
+          "label": "Restore the Dead",
+          "description": "Noor spends time giving names back.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "unlock": [
+              "act2_09"
+            ]
+          }
+        },
+        {
+          "id": "find_the_builder",
+          "label": "Find the Builder",
+          "description": "Noor focuses on the Heartline's creator.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "unlock": [
+              "act2_09"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_08",
+      "number": "2.8",
+      "map_label": "2.8",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The Second Tower",
+      "duration": "8 minutes",
+      "primary_path": "survival",
+      "map_position": {
+        "x": 0.58,
+        "y": 0.17
+      },
+      "location": "A tower wrapped around an old hospital",
+      "short_description": "The second tower forces Noor to use power gained from earlier sacrifices.",
+      "mission_objective": "Stabilize the Heartline relay without letting the tower read Noor completely.",
+      "mechanic": "Signal balancing puzzle with fate-based modifiers.",
+      "visual_prompt": "Vertical cinematic background, gothic hospital fused with a signal tower, operating rooms glowing blue, brass cables, black rain on broken windows, amber lantern light, emotional medical horror, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The tower knows every shortcut Noor took.",
+          "body": "It offers to make them feel necessary. Noor almost says yes."
+        }
+      ],
+      "choices": [
+        {
+          "id": "resist_the_scan",
+          "label": "Resist the Scan",
+          "description": "Noor leaves with less power but more of herself.",
+          "effects": {
+            "fate": {
+              "mercy": 1,
+              "truth": 1
+            },
+            "unlock": [
+              "act2_09"
+            ]
+          }
+        },
+        {
+          "id": "let_tower_read_noor",
+          "label": "Let It Read Noor",
+          "description": "Noor gains a brutal advantage and loses privacy forever.",
+          "effects": {
+            "fate": {
+              "survival": 3
+            },
+            "unlock": [
+              "act3_01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act2_09",
+      "number": "2.9",
+      "map_label": "2.9",
+      "act": "Act 2 - The City That Remembers",
+      "title": "The Mother of the Signal",
+      "duration": "8 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.47,
+        "y": 0.14
+      },
+      "location": "The sealed observatory above the city",
+      "short_description": "Noor meets the woman who built the Heartline and sacrificed her own child first.",
+      "mission_objective": "Survive the founder's confession and choose what truth leaves the room.",
+      "mechanic": "Dialogue confrontation with evidence assembled from previous routes.",
+      "visual_prompt": "Vertical cinematic background, ruined observatory above a gothic city in black rain, old scientist woman beside a huge heart-shaped signal machine, blue stars seen through broken dome, amber lantern between two characters, tragic confession mood, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The founder is not a monster. She is worse: believable.",
+          "body": "She says the first child saved millions. She says every city is built from someone else's child."
+        }
+      ],
+      "choices": [
+        {
+          "id": "record_confession",
+          "label": "Record Her Confession",
+          "description": "Noor carries the truth toward the final tower.",
+          "effects": {
+            "fate": {
+              "truth": 3
+            },
+            "unlock": [
+              "act3_01"
+            ]
+          }
+        },
+        {
+          "id": "ask_for_a_way_out",
+          "label": "Ask for a Way Out",
+          "description": "Noor searches for a path that saves Eli and the city.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "unlock": [
+              "act3_02"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act3_01",
+      "number": "3.1",
+      "map_label": "3.1",
+      "act": "Act 3 - The Heartline War",
+      "title": "The Burning Map",
+      "duration": "7 minutes",
+      "primary_path": "survival",
+      "map_position": {
+        "x": 0.34,
+        "y": 0.12
+      },
+      "location": "The inner city roofline",
+      "short_description": "The living map begins removing routes Noor refused to understand.",
+      "mission_objective": "Preserve three routes before the map burns them away.",
+      "mechanic": "Fast route-priority puzzle with permanent losses.",
+      "visual_prompt": "Vertical cinematic background, hooded courier on inner city rooftops during black rain, living map burning with amber fire and blue static, routes vanishing into smoke, final tower close in distance, dramatic tragic mood, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The map is alive enough to suffer.",
+          "body": "Every burned road screams in a voice Noor almost recognizes."
+        }
+      ],
+      "choices": [
+        {
+          "id": "save_mercy_route",
+          "label": "Save the Mercy Route",
+          "description": "Noor preserves the path with allies.",
+          "effects": {
+            "fate": {
+              "mercy": 1
+            },
+            "unlock": [
+              "act3_03"
+            ]
+          }
+        },
+        {
+          "id": "save_fast_route",
+          "label": "Save the Fast Route",
+          "description": "Noor preserves the direct path.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "unlock": [
+              "act3_04"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act3_02",
+      "number": "3.2",
+      "map_label": "3.2",
+      "act": "Act 3 - The Heartline War",
+      "title": "The Warden Without a Face",
+      "duration": "8 minutes",
+      "primary_path": "survival",
+      "map_position": {
+        "x": 0.6,
+        "y": 0.12
+      },
+      "location": "The rain tunnel beneath the final tower",
+      "short_description": "A named Warden stalks Noor, repeating Eli's voice perfectly.",
+      "mission_objective": "Trap the Warden without letting it learn Noor's true fear.",
+      "mechanic": "Stealth boss: lure, hide, lock doors, and cut signal lines.",
+      "visual_prompt": "Vertical cinematic background, flooded tunnel under final tower, tall faceless Static Warden reflected in black water, blue static leaking from cracked mask, amber lantern hidden behind broken pipes, intense stealth horror, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "It speaks with Eli's voice because it has eaten the echo.",
+          "body": "Noor can answer it only once. The map warns her that some replies become doors."
+        }
+      ],
+      "choices": [
+        {
+          "id": "trap_warden",
+          "label": "Trap It",
+          "description": "Noor survives by leaving the Warden conscious in the dark.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "unlock": [
+              "act3_04"
+            ]
+          }
+        },
+        {
+          "id": "free_echo",
+          "label": "Free Eli's Echo",
+          "description": "Noor risks herself to recover a fragment of Eli.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "unlock": [
+              "act3_03"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act3_03",
+      "number": "3.3",
+      "map_label": "3.3",
+      "act": "Act 3 - The Heartline War",
+      "title": "The Last Train Beneath the City",
+      "duration": "8 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.4,
+        "y": 0.1
+      },
+      "location": "The buried central rail",
+      "short_description": "The last train runs only through stations connected by unresolved choices.",
+      "mission_objective": "Plot a route using stations unlocked by Noor's consequences.",
+      "mechanic": "Network route puzzle based on prior decisions.",
+      "visual_prompt": "Vertical cinematic background, underground train platform flooded with black water, old train with blue static windows, amber lantern reflection, route map made of glowing threads, gothic industrial details, final journey mood, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The train has no driver.",
+          "body": "It moves when Noor admits where she is truly trying to go."
+        }
+      ],
+      "choices": [
+        {
+          "id": "ride_with_allies",
+          "label": "Bring the Allies",
+          "description": "Noor slows down but reaches the tower with witnesses.",
+          "effects": {
+            "fate": {
+              "mercy": 2,
+              "truth": 1
+            },
+            "unlock": [
+              "act3_05"
+            ]
+          }
+        },
+        {
+          "id": "ride_alone",
+          "label": "Ride Alone",
+          "description": "Noor reaches the tower faster and more isolated.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "unlock": [
+              "act3_05"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act3_04",
+      "number": "3.4",
+      "map_label": "3.4",
+      "act": "Act 3 - The Heartline War",
+      "title": "Eli's Room",
+      "duration": "7 minutes",
+      "primary_path": "mercy",
+      "map_position": {
+        "x": 0.56,
+        "y": 0.1
+      },
+      "location": "A reconstructed bedroom inside the signal",
+      "short_description": "Noor enters a memory of Eli's room and finds the version of him that chose to stay.",
+      "mission_objective": "Separate real memories from tower-made comfort.",
+      "mechanic": "Object inspection puzzle with emotional false positives.",
+      "visual_prompt": "Vertical cinematic background, small child's bedroom reconstructed inside blue static, floating toys, black rain outside impossible window, amber lantern light, empty bed, emotional tragic atmosphere, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The room is too kind to be real.",
+          "body": "Eli's drawings are on the wall, but every drawing ends with Noor arriving too late."
+        }
+      ],
+      "choices": [
+        {
+          "id": "reject_comfort",
+          "label": "Reject the Comfort",
+          "description": "Noor refuses the tower's mercy.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "unlock": [
+              "act3_05"
+            ]
+          }
+        },
+        {
+          "id": "keep_one_drawing",
+          "label": "Keep One Drawing",
+          "description": "Noor takes a false memory because she needs it.",
+          "effects": {
+            "fate": {
+              "mercy": 1
+            },
+            "unlock": [
+              "act3_05"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "act3_05",
+      "number": "3.5",
+      "map_label": "3.5",
+      "act": "Act 3 - The Heartline War",
+      "title": "The Third Tower",
+      "duration": "8 minutes",
+      "primary_path": "neutral",
+      "map_position": {
+        "x": 0.47,
+        "y": 0.13
+      },
+      "location": "The final relay before the Heartline",
+      "short_description": "The last relay tests Noor's dominant fate and reshapes the final mission.",
+      "mission_objective": "Pass the fate trial without losing access to the final tower.",
+      "mechanic": "Adaptive puzzle: Mercy, Truth, or Survival changes the rules.",
+      "visual_prompt": "Vertical cinematic background, final relay tower above the clouds of black rain, three glowing paths amber blue and red converging, hooded courier silhouette with lantern, gothic machinery, intense final-act atmosphere, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The tower asks what Noor has become.",
+          "body": "The answer is not spoken. It is calculated from every life, secret, and shortcut behind her."
+        }
+      ],
+      "choices": [
+        {
+          "id": "accept_fate",
+          "label": "Accept the Trial",
+          "description": "Noor enters the finale shaped by her dominant fate.",
+          "effects": {
+            "unlock": [
+              "finale_01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "finale_01",
+      "number": "F1",
+      "map_label": "F1",
+      "act": "Finale - The Final Light",
+      "title": "The Brother in the Signal",
+      "duration": "8 minutes",
+      "primary_path": "truth",
+      "map_position": {
+        "x": 0.47,
+        "y": 0.07
+      },
+      "location": "The Heartline core",
+      "short_description": "Noor finds Eli alive, older in spirit, and holding the city together.",
+      "mission_objective": "Reach Eli through a chamber that uses Noor's memories as locks.",
+      "mechanic": "Memory-lock puzzle using choices from the whole journey.",
+      "visual_prompt": "Vertical cinematic background, vast Heartline core shaped like a cathedral machine, young boy suspended in blue-white signal light, hooded sister reaching with amber lantern, black rain frozen in the air, tragic emotional climax, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "Eli is alive. That is the cruelest answer.",
+          "body": "He smiles when he sees Noor. Then the city lights flicker, and thousands of distant windows go dark."
+        }
+      ],
+      "choices": [
+        {
+          "id": "save_eli",
+          "label": "Save Eli",
+          "description": "Noor chooses her brother over the Heartline.",
+          "effects": {
+            "fate": {
+              "mercy": 2
+            },
+            "unlock": [
+              "finale_02"
+            ],
+            "flags": {
+              "ending_intent": "save_eli"
+            }
+          }
+        },
+        {
+          "id": "save_city",
+          "label": "Save the City",
+          "description": "Noor chooses the city and risks losing Eli forever.",
+          "effects": {
+            "fate": {
+              "survival": 2
+            },
+            "unlock": [
+              "finale_02"
+            ],
+            "flags": {
+              "ending_intent": "save_city"
+            }
+          }
+        },
+        {
+          "id": "break_system",
+          "label": "Break the Heartline",
+          "description": "Noor rejects the machine and searches for a fourth path.",
+          "effects": {
+            "fate": {
+              "truth": 2
+            },
+            "unlock": [
+              "finale_02"
+            ],
+            "flags": {
+              "ending_intent": "break_system"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "finale_02",
+      "number": "F2",
+      "map_label": "F2",
+      "act": "Finale - The Final Light",
+      "title": "Ashes of the Heartline",
+      "duration": "8 minutes",
+      "primary_path": "neutral",
+      "map_position": {
+        "x": 0.47,
+        "y": 0.04
+      },
+      "location": "The city after the final choice",
+      "short_description": "The ending resolves based on Noor's intent and dominant fate.",
+      "mission_objective": "Survive the ending you created.",
+      "mechanic": "Final cinematic resolution with fate-based ending branch.",
+      "visual_prompt": "Vertical cinematic final scene for a tragic 2D mobile game, ruined gothic city at dawn after black rain, broken signal tower, amber lantern extinguished or glowing faintly, blue static fading from windows, emotional aftermath, painterly realism, no text, no UI",
+      "beats": [
+        {
+          "headline": "The rain stops only after it has taken payment.",
+          "body": "Noor steps into the silence she made. Whether it feels like victory depends on what she still remembers."
+        }
+      ],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Finish",
+          "description": "End the current prototype run.",
+          "effects": {
+            "flags": {
+              "prototype_complete": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
